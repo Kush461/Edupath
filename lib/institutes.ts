@@ -523,7 +523,7 @@ export function parseCoursesText(coursesText: string): CourseCutoff[] {
         const name = parts[0];
         const examPart = parts[1] ?? "";
         const twelfthPart = parts[2] ?? "";
-        const min12thMatch = twelfthPart.match(/(\d+(?:\.\d+)?)/);
+        const min12thMatch = twelfthPart.match(/(\d+(?:\.\d+)?)\s*%/);
         const min12th = min12thMatch ? Number(min12thMatch[1]) : 75;
 
         const low = examPart.toLowerCase();

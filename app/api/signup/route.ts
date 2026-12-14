@@ -7,7 +7,10 @@ export async function POST(req: Request) {
   const name = String(b.name ?? "").trim().slice(0, 100);
   const email = String(b.email ?? "").trim().toLowerCase().slice(0, 120);
   const password = String(b.password ?? "");
-  const role = b.role === "faculty" ? "faculty" : "student";
+    if (b.role === "faculty") {
+    return Response.json({ error: "Faculty accounts are created by the college administrator." }, { status: 403 });
+  }
+  const role: string = "student";
   const institute = String(b.institute ?? "").trim().slice(0, 120);
 
   if (!name || !email || !email.includes("@")) {
@@ -61,9 +64,6 @@ export async function POST(req: Request) {
           { status: 400 }
         );
       }
-      doc.attendance = attendance;
-      doc.cgpa = cgpa;
-      doc.marks = marks;
     }
   } else {
     // Ensure the faculty's institute has an admissions settings entry
