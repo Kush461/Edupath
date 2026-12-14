@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+ml-service/.venv/
+ml-service/.venv/
+__pycache__/

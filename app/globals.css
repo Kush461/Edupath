@@ -1,26 +1,198 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --bg: #f6faf8;
+  --surface: #ffffff;
+  --surface-muted: #edf4f0;
+  --card: #ffffff;
+  --text: #001e2b;
+  --text-muted: #4b636e;
+  --border: #d9e5df;
+  --primary: #00684a;
+  --primary-hover: #00543b;
+  --primary-soft: color-mix(in oklab, #00684a 11%, transparent);
+  --primary-glow: color-mix(in oklab, #00ed64 22%, transparent);
+  --accent: #00ed64;
+  --on-primary: #ffffff;
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --scrollbar-track: #edf4f0;
+  --scrollbar-thumb: #9eb3aa;
+}
+
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #001824;
+  --surface: #072230;
+  --surface-muted: #0d2b3a;
+  --card: #0a2533;
+  --text: #e8f1ee;
+  --text-muted: #93aab5;
+  --border: #1e3b49;
+  --primary: #00ed64;
+  --primary-hover: #2bff84;
+  --primary-soft: color-mix(in oklab, #00ed64 13%, transparent);
+  --primary-glow: color-mix(in oklab, #00ed64 26%, transparent);
+  --accent: #00ed64;
+  --on-primary: #001e2b;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #38bdf8;
+  --scrollbar-track: #041923;
+  --scrollbar-thumb: #2b4a59;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-on-primary: var(--on-primary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  accent-color: var(--primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Smooth surface color transitions when theme changes without animating scrollbar-color */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  header,
+  .card,
+  .input,
+  .surface-transition {
+    transition:
+      background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms ease-out;
+  }
+}
+
+/* View Transitions circular theme reveal */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 9999;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-card p-6 shadow-sm;
+  }
+
+  .card-interactive {
+    @apply rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md;
+  }
+
+  .input {
+    @apply mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm text-text outline-none transition placeholder:text-text-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/25;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-md active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:hover:shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/50 hover:bg-surface-muted hover:shadow-sm active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-text-muted transition-all duration-200 ease-out hover:bg-surface-muted hover:text-text active:scale-[0.97];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-muted px-3 py-1 text-xs font-medium text-text;
+  }
+
+  .badge-primary {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary;
+  }
+}
+
+/* Architectural grid & atmospheric glow backgrounds */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 75% 60% at 15% 10%, color-mix(in oklab, #00ed64 20%, transparent), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 20%, color-mix(in oklab, #00684a 35%, transparent), transparent 60%),
+    linear-gradient(155deg, #001824 0%, #002736 55%, #001e2b 100%);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media print {
+  :root,
+  .dark,
+  .light {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --text: #000000;
+    --text-muted: #444444;
+    --border: #cccccc;
+    --primary: #000000;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }

@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EduPath
 
-## Getting Started
+Comprehensive student readiness, academic telemetry, and career preparation platform built with **Next.js 16**, **Tailwind CSS v4**, **MongoDB**, **Gemini / Groq LLMs**, and a **FastAPI + scikit-learn + pdfplumber** ML service.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Landing Showcase (`/`)**: Interactive track readiness preview, 4-stage verified pipeline, student toolkit bento grid, and role switcher.
+- **Student Command Center (`/profile`)**: Faculty-verified CGPA, attendance, and internal marks, live ML early-warning insights, interactive Attendance Recovery & CGPA Target "What-If" simulators, and verified skill showcase management.
+- **Study Hub & AI Coach (`/study`)**: Pomodoro / Deep-Work timer with persisted focus logs, academic task & exam planner, and an AI Study Coach (Feynman explainer, interactive flip flashcards, and 3-session revision plans).
+- **Resume Studio (`/resume`)**:
+  - **Analyze PDF**: 4-pillar ATS scoring (Sections, Skills Depth, Impact & Action Verbs, Contact & Links), 65+ categorized skills, and AI suggestions.
+  - **Build Resume**: Split-screen editor with 3 print-ready templates (`Modern Emerald`, `Classic Academic`, `Minimalist Tech`) and AI bullet polishing.
+- **Career Paths & Skill Checks (`/career`)**: Weighted matching across 8 career tracks, interactive checklist roadmaps persisted in MongoDB, and timed 5-question skill verification quizzes with post-quiz explanations.
+- **AI Mock Interview Studio (`/interview`)**: Configurable role, focus mode, and difficulty, optional browser voice dictation + read-aloud, rubric scoring with coach tips, and saved interview history.
+- **Admissions Assistant (`/admission`)**: Multi-program eligibility matrix, quick-ask prompts, grounded AI Q&A, and automatic escalation to the faculty admissions queue.
+- **Faculty Advising Console (`/faculty`)**: Cohort KPIs, explainable ML early-warning predictions with CSV export, student record management with audit logs, and admissions FAQ management.
+
+## Running Locally
+
+### 1. Start the Python ML Service (Port 8000)
+
+```powershell
+cd e:\Buildathon\edupath\ml-service
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Start the Next.js Web App (Port 3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+In a second terminal:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+cd e:\Buildathon\edupath
+npm run dev
+```
 
-## Learn More
+### 3. Open and Seed Demo Accounts
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Open [http://localhost:3000](http://localhost:3000)
+2. Go to `/login` and click **Initialize / Reset Demo Accounts** (or visit `http://localhost:3000/api/seed`)
+3. Use the quick-fill buttons on `/login`:
+   - **Student**: `student@demo.com` / `student123`
+   - **Faculty**: `faculty@demo.com` / `faculty123`
