@@ -91,4 +91,4 @@ Open http://localhost:3000/api/seed once (development only) to create the demo a
 
 ## Author
 Kushagra Manraj Verma, B.Tech CSE, NIT Jamshedpur.
-AI coding assistants were used for code generation and debugging.
+
