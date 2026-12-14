@@ -94,7 +94,8 @@ Return ONLY a valid JSON array of 5 objects with this exact shape:
     ) {
       throw new Error("Bad quiz");
     }
-  } catch {
+  } catch (err){
+    console.error("Quiz failed:", err);
     return fail("Could not generate the quiz right now. Try again.", 502);
   }
 
