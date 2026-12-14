@@ -198,17 +198,24 @@ export default function AdmissionPage() {
     return () => clearTimeout(t);
   }, [otherSelected, customInstitute, loadInstitute]);
 
-  async function askQuestion(qText: string) {
+    async function askQuestion(qText: string) {
     const clean = qText.trim();
     if (!clean || busy) return;
     setBusy(true);
-    const res = await fetch("/api/admission", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: clean, institute: targetInst }),
-    });
-    const data = await res.json();
-    setChat((c) => [...c, { q: clean, a: data.answer }]);
+    let answer = "Something went wrong. Please try again.";
+    try {
+      const res = await fetch("/api/admission", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: clean, institute: targetInst }),
+        signal: AbortSignal.timeout(30000),
+      });
+      const data = await res.json();
+      answer = data.answer || data.error || answer;
+    } catch {
+      // keep the error message
+    }
+    setChat((c) => [...c, { q: clean, a: answer }]);
     setQuestion("");
     setBusy(false);
   }
