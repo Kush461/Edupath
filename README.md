@@ -1,7 +1,6 @@
 # EduPath
 
 An education and career platform that takes a student from an admission query to interview practice.
-Built solo during a 48-hour hackathon (13-14 December 2026) for **Problem Statement 01: AI-Powered Education & Career Intelligence Platform**.
 
 **Live app:** https://edupath-chi-three.vercel.app
 **ML service:** https://edupath-i122.onrender.com/health
